@@ -1,38 +1,75 @@
-.App {
+.App{
+  display: flex;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+body{
+  background-color: black;
+}
+.game-board{
+  
+}
+.board td{
+  border: 1px solid white;
+  width: 100px;
+  height: 100px;
+  color: rgb(130, 129, 129);
+  font-size: 60px;
+  text-align: center;
+}
+.board{
+  border-collapse: collapse;
+}
+
+.game-screen{
+
+}
+
+.player-details{
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 50px;
+  justify-content: space-between;
+}
+
+.player-details input{
+  width: 100px;
+  height: 20px;
+  border: none;
+  border-bottom: 1px solid white;
+  background-color: rgb(10, 10, 10);
+  caret-color: white;
+  color: white;
+}
+.player-details .player-name{
+  border-bottom: 1px solid white;
+}
+/* .player-details {
+  border: 1px solid white;
+} */
+
+input:focus{
+  outline: none;
+}
+
+.reset-btn{
+  margin-top: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.reset-btn button{
+  width: 100px;
+  height: 30px;
+  border: 1px solid white;
+  background-color: rgb(10, 10, 10);
   color: white;
+  cursor: pointer;
+  box-shadow: 2px 2px 2px  white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.reset-btn button:active{
+  transform: scale(.99);
+  box-shadow: 0 2px 3px white;
 }
