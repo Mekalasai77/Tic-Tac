@@ -1,36 +1,41 @@
 import React,{useState} from "react";
 
-const PlayerDetails = ({winner}) => {
-    const[playerX,setPlayerX]=useState({state:false,name:""});
-    const[playerO,setPlayerO]=useState({state:false,name:""});
+const PlayerDetails = ({
+    winner,
+    playerX,
+    playerO,
+    setPlayerX,
+    setPlayerO,
+    errMsg,
+    toggleValue
+}) => {
     console.log("winner",winner);
     return (
         <>
         <div className="player-details">
-            <div className="player-x">
+            <div className='player-x'>
                 <p>Player - X</p>
-                {
-                    playerX.state && playerX.name?<p className="player-name" onClick={()=>setPlayerX(prev=>({...prev,state:false}))}>{playerX.name}</p>:<input type="text" placeholder="Enter Player X" value={playerX.name}  onBlur={(e)=>setPlayerX(e.target.value?{state:true,name:e.target.value}:{})} onChange={(e)=>setPlayerX(prev=>({...prev,name:e.target.value}))}/>
-                }
+                <input className={toggleValue==="x"?"border-blinker":""} style={{border:toggleValue==="x"?"1px solid white":"",borderBottom:toggleValue==="x"?"1px solid white":"1px solid white"}} value={playerX.name} onChange={(e)=>setPlayerX(prev=>({...prev,name:e.target.value}))}/>
                 
             </div>
             <div className="player-o">
                 <p>Player - O</p>
-                {
-                    playerO.state && playerO.name?<p className="player-name"  onClick={()=>setPlayerO(prev=>({...prev,state:false}))}>{playerO.name}</p>:<input type="text" placeholder="Enter Player O" value={playerO.name}  onBlur={(e)=>setPlayerO(e.target.value?{state:true,name:e.target.value}:{})} onChange={(e)=>setPlayerO(prev=>({...prev,name:e.target.value}))}/>
-                }
+                <input className={toggleValue==="o"?"border-blinker":""} style={{border:toggleValue==="o"?"1px solid white":"",borderBottom:toggleValue==="o"?"1px solid white":"1px solid white"}}  value={playerO.name} onChange={(e)=>setPlayerO(prev=>({...prev,name:e.target.value}))}/>
                 
             </div>
         </div>
-         <div style={{textAlign:"center"}}>
+         <div className="msg-section" style={{textAlign:"center",height:"30px"}}>
             {
-                winner=="✖" ?(<h2>Winner is {playerX.name}</h2>) : ""
+            winner=="✖" ?(<h2>Winner is {playerX.name}</h2>) : ""
             }
             {
              winner=="◯" ?(<h2>Winner is {playerO.name}</h2>) : ""
             }
             {
              winner=="draw" ?(<h2>Draw</h2>) : ""
+            }
+            {
+                errMsg.active&&(<h2>{errMsg.msg}</h2>)
             }
              </div>
         </>
